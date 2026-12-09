@@ -208,8 +208,14 @@
         if (serverVersion) {
           console.info("[SMSGEE Loader] Local version: " + (localVersion || "None") + " | Server version: " + serverVersion);
           if (localVersion && localVersion !== serverVersion) {
-            console.info("[SMSGEE Loader] App update detected (" + localVersion + " -> " + serverVersion + "). Invalidating cache...");
+            console.info("[SMSGEE Loader] App update detected (" + localVersion + " -> " + serverVersion + "). Purging cache and performing full reload...");
             await purgeAllCaches();
+            localStorage.setItem(APP_VERSION_KEY, serverVersion);
+            if (sessionStorage.getItem("smsgee_reloaded_version") !== serverVersion) {
+              sessionStorage.setItem("smsgee_reloaded_version", serverVersion);
+              window.location.reload();
+              return;
+            }
             cacheBust = true;
           }
           localStorage.setItem(APP_VERSION_KEY, serverVersion);
