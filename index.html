@@ -190,9 +190,11 @@
         }
       }
 
-      function loadFlutterBootstrap(cacheBust) {
+      function loadFlutterBootstrap(versionTag) {
         var script = document.createElement("script");
-        var url = cacheBust ? "flutter_bootstrap.js?v=" + Date.now() : "flutter_bootstrap.js";
+        var url = versionTag
+          ? "flutter_bootstrap.js?v=" + encodeURIComponent(versionTag)
+          : "flutter_bootstrap.js?v=" + Date.now();
         script.src = url;
         script.async = true;
         document.body.appendChild(script);
@@ -224,7 +226,7 @@
         }
 
         console.info("[SMSGEE Loader] Bootstrapping Flutter engine...");
-        loadFlutterBootstrap(cacheBust);
+        loadFlutterBootstrap(cacheBust ? String(Date.now()) : serverVersion);
       }
 
       init();
